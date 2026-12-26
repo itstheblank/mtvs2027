@@ -1,0 +1,20 @@
+{
+  "name": "mtvs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node --env-file=.env scripts/setup-db.js",
+    "add-admin": "node --env-file=.env scripts/add-admin.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "test": "node --env-file=.env --test test/phase1.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

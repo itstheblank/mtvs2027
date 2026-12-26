@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý - MTVS 2027</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/quan-ly.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>Quản lý MTVS 2027</h1>
+        <p id="message" role="status"></p>
+
+        <section id="login" hidden>
+            <p>Chỉ thành viên Ban Tổ chức được chỉ định mới đăng nhập được.</p>
+            <a class="button" href="/auth/discord">Đăng nhập bằng Discord</a>
+        </section>
+
+        <section id="account" hidden>
+            <p>Xin chào <strong id="my-name"></strong> (<span id="my-role"></span>)
+                <button id="logout" type="button">Đăng xuất</button>
+            </p>
+        </section>
+
+        <section id="admin" hidden>
+            <h2>Thành viên Ban Tổ chức</h2>
+            <form id="add-user">
+                <label>Discord ID <input name="discord_id" inputmode="numeric" pattern="\d{17,20}" required></label>
+                <label>Tên <input name="discord_name" maxlength="50" required></label>
+                <label>Quyền
+                    <select name="role">
+                        <option value="staff">staff</option>
+                        <option value="admin">admin</option>
+                    </select>
+                </label>
+                <button>Thêm</button>
+            </form>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tên</th>
+                            <th>Discord ID</th>
+                            <th>Quyền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users"></tbody>
+                </table>
+            </div>
+
+            <h2>Nhật ký</h2>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lúc</th>
+                            <th>Ai</th>
+                            <th>Việc</th>
+                            <th>Đối tượng</th>
+                            <th>Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
