@@ -11,10 +11,10 @@
     "add-admin": "node --env-file=.env scripts/add-admin.js",
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node --env-file=.env src/server.js",
-    "test": "node --env-file=.env --test test/phase1.test.js"
+    "test": "node --env-file=.env --test --test-concurrency=1 test/phase1.test.js test/phase2.test.js"
   },
   "dependencies": {
     "express": "^5.3.0",
     "pg": "^8.23.1"
   }
-}
+}

@@ -73,3 +73,40 @@ button {
     border-left: 4px solid #4752c4;
     background: #8882;
 }
+
+/* Giai đoạn 2 */
+.note {
+    opacity: .75;
+    font-size: .9rem;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.qualified td:first-child {
+    box-shadow: inset 4px 0 #4752c4;
+}
+
+.narrow {
+    max-width: 20rem;
+}
+
+.players {
+    columns: 14rem;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .35rem 1.25rem;
+}
+
+dt {
+    opacity: .75;
+}
+
+dd {
+    margin: 0;
+}

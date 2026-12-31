@@ -6,12 +6,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MTVS 2027</title>
     <link rel="stylesheet" href="/style.css">
+    <script src="/trang-chu.js" type="module"></script>
 </head>
 
 <body>
     <main>
         <h1>Modern Tetris Vietnam Series 2027</h1>
-        <p>Lịch giải và bảng Điểm Mùa Giải sẽ có ở giai đoạn 2.</p>
+        <p id="message" role="status"></p>
+
+        <h2>Lịch giải</h2>
+        <p class="note">Mọi mốc giờ là giờ Việt Nam (UTC+7).</p>
+        <div class="scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Giải</th>
+                        <th>Ruleset</th>
+                        <th>Bắt đầu</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody id="tournaments"></tbody>
+            </table>
+        </div>
+
+        <h2>Bảng Điểm Mùa Giải</h2>
+        <p class="note">12 người có nhiều điểm nhất sau giai đoạn chính được mời vào Chung kết Mùa giải.</p>
+        <div class="scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Người chơi</th>
+                        <th class="num">Điểm</th>
+                        <th class="num">Hạng cao nhất</th>
+                        <th class="num">Số Cúp</th>
+                    </tr>
+                </thead>
+                <tbody id="standings"></tbody>
+            </table>
+        </div>
+
         <p><a href="/quan-ly.html">Dành cho Ban Tổ chức</a></p>
     </main>
 </body>

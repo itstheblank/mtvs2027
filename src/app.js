@@ -3,6 +3,8 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { loadUser, checkOrigin, requireRole, authRoutes } from './auth.js';
 import { adminRoutes } from './routes/admin.js';
+import { publicRoutes } from './routes/public.js';
+import { staffRoutes } from './routes/staff.js';
 import { HttpError } from './errors.js';
 
 export function createApp() {
@@ -16,6 +18,7 @@ export function createApp() {
         next();
     });
     app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
+    app.use('/api/public', publicRoutes);
     app.use(express.json({ limit: '100kb' }));
     app.use(checkOrigin);
     app.use(loadUser);
@@ -25,6 +28,7 @@ export function createApp() {
         res.json({ id: req.user.id, name: req.user.discord_name, role: req.user.role });
     });
     app.use('/api/admin', adminRoutes);
+    app.use('/api/staff', staffRoutes);
 
     app.use((req, res) => res.status(404).json({ error: 'Không tìm thấy.' }));
     app.use((err, req, res, next) => {
@@ -34,4 +38,4 @@ export function createApp() {
         res.status(500).json({ error: 'Lỗi máy chủ.' });
     });
     return app;
-}
+}

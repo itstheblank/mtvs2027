@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giải đấu và người chơi - MTVS 2027</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/quan-ly-giai.js" type="module"></script>
+</head>
+
+<body>
+    <main>
+        <p><a href="/quan-ly.html">← Quản lý</a></p>
+        <h1>Giải đấu và người chơi</h1>
+        <p id="message" role="status"></p>
+
+        <div id="content" hidden>
+            <label>Giải đang làm việc <select id="tournament"></select></label>
+            <p>Trạng thái: <strong id="status"></strong> <span id="status-actions"></span></p>
+
+            <form id="schedule">
+                <label>Mở đăng ký <input type="datetime-local" name="reg_opens_at"></label>
+                <label>Đóng đăng ký <input type="datetime-local" name="reg_closes_at"></label>
+                <label>Bắt đầu <input type="datetime-local" name="starts_at"></label>
+                <button>Lưu lịch</button>
+            </form>
+            <p class="note">Nhập theo giờ Việt Nam (UTC+7). Chỉ admin sửa được lịch và trạng thái.</p>
+
+            <h2>Đơn đăng ký (<span id="count">0</span>)</h2>
+            <p id="registration-actions"></p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Người chơi</th>
+                            <th>Trạng thái</th>
+                            <th class="num">TR</th>
+                            <th class="num">RD</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrations"></tbody>
+                </table>
+            </div>
+
+            <h2>Người chơi</h2>
+            <form id="player">
+                <input type="hidden" name="id">
+                <label>Tên Người Chơi <input name="game_name" maxlength="32" required></label>
+                <label>TETR.IO <input name="tetrio_name" maxlength="24"></label>
+                <label>Jstris <input name="jstris_name" maxlength="50"></label>
+                <label>Discord (không công khai) <input name="discord_name" maxlength="50"></label>
+                <button id="save-player">Thêm người chơi</button>
+                <button id="cancel-edit" type="button" hidden>Thôi sửa</button>
+            </form>
+            <label>Tìm người chơi <input id="search" type="search"></label>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tên Người Chơi</th>
+                            <th>TETR.IO</th>
+                            <th>Jstris</th>
+                            <th>Discord</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="players"></tbody>
+                </table>
+            </div>
+            <p class="note">Hiện tối đa 50 người, hãy dùng ô tìm kiếm nếu danh sách dài.</p>
+        </div>
+    </main>
+</body>
+
+</html>

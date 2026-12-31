@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giải đấu - MTVS 2027</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/giai.js" type="module"></script>
+</head>
+
+<body>
+    <main>
+        <p><a href="/">← Lịch giải</a></p>
+        <p id="message" role="status"></p>
+        <div id="content" hidden>
+            <h1 id="name"></h1>
+            <dl id="info"></dl>
+            <p class="note">Mọi mốc giờ là giờ Việt Nam (UTC+7).</p>
+
+            <h2>Người chơi</h2>
+            <p id="players-note"></p>
+            <ul id="players" class="players"></ul>
+
+            <section id="points-section">
+                <h2>Điểm Mùa Giải</h2>
+                <table class="narrow">
+                    <thead>
+                        <tr>
+                            <th>Thứ hạng</th>
+                            <th class="num">Điểm</th>
+                        </tr>
+                    </thead>
+                    <tbody id="points"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>
